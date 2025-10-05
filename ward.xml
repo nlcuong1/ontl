@@ -1,0 +1,11 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<database name="u283919214_vea2">
+	<table name="ward">
+		<column name="id">1</column>
+		<column name="name">Phúc Xá</column>
+		<column name="type">Phường</column>
+		<column name="location">21 02 52N, 105 50 52E</column>
+		<column name="district_id">1</column>
+	</table>
+</database>

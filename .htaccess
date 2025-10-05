@@ -1,0 +1,59 @@
+# Protect files and directories from prying eyes.
+#<FilesMatch "\.(engine|inc|info|install|module|profile|po|sh|.*sql|theme|tpl(\.php)?|xtmpl)$|^(code-style\.pl|Entries.*|Repository|Root|Tag|Template)$">
+#  Order allow,deny
+#</FilesMatch>
+
+
+# Customized error messages.
+#error_reporting(E_ALL ^ E_NOTICE);
+
+
+<IfModule mod_rewrite.c>
+
+	RewriteEngine on
+    #RewriteRule ^$ index.html%{QUERY_STRING}
+
+     # Admin
+   	RewriteRule ^admin/$ index.php?mod=admin%{QUERY_STRING}
+	RewriteRule ^admin$ index.php?mod=admin%{QUERY_STRING}
+
+	# LANGUAGE
+	RewriteRule ^vn/$ index.php?LangID=1%{QUERY_STRING}
+
+	# gioithieu
+	RewriteRule ^hoidap/$ index.php?mod=hoidap%{QUERY_STRING}
+	RewriteRule ^hoidap/([0-9]+)/(.+).html$ index.php?mod=hoidap&task=details&id=$1%{QUERY_STRING}
+	RewriteRule ^hoidap/trang-([0-9]+).html$ index.php?mod=hoidap&page=$1%{QUERY_STRING}
+
+	# Phuongthuc
+	RewriteRule ^phuongthuc/([0-9]+)/(.+).html$ index.php?mod=phuongthuc&task=details&id=$1%{QUERY_STRING}
+
+	# CONTACT
+	RewriteRule ^contact/(.+)$ index.php?mod=contact&task=send_info%{QUERY_STRING}
+	RewriteRule ^contact/$ index.php?mod=contact%{QUERY_STRING}
+
+	#SEARCH
+	RewriteRule ^tim-kiem/?(.+)$ index.php?mod=search&$1&$2%{QUERY_STRING}
+	RewriteRule ^tim-kiem/([0-9]+)/$ index.php?mod=search&page=$1%{QUERY_STRING}
+
+	# tintuc
+	RewriteRule ^tin-tuc/$ index.php?mod=tintuc%{QUERY_STRING}
+	RewriteRule ^tin-tuc$ index.php?mod=tintuc%{QUERY_STRING}
+	RewriteRule ^tin-tuc/([0-9]+)/(.+).html$ index.php?mod=tintuc&task=details&id=$1%{QUERY_STRING}
+	RewriteRule ^tin-tuc/trang-([0-9]+).html$ index.php?mod=tintuc&page=$1%{QUERY_STRING}
+	RewriteRule ^tin-tuc/c-([0-9]+)/(.+)/$ index.php?mod=tintuc&task=list&id=$1%{QUERY_STRING}
+	RewriteRule ^tin-tuc/c-([0-9]+)/(.+)/trang-([0-9]+).html$ index.php?mod=tintuc&task=list&id=$1&page=$3%{QUERY_STRING}
+
+	#tagcloud
+	RewriteRule ^tagcloud/$ index.php?mod=tagcloud%{QUERY_STRING}
+	RewriteRule ^tagcloud/([0-9]+)/(.+).html$ index.php?mod=tagcloud&task=details&id=$1%{QUERY_STRING}
+	RewriteRule ^tagcloud/trang-([0-9]+).html$ index.php?mod=tagcloud&page=$1%{QUERY_STRING}
+	RewriteRule ^tagcloud/c-([0-9]+)/(.+)/$ index.php?mod=tagcloud&task=list&id=$1%{QUERY_STRING}
+	RewriteRule ^tagcloud/c-([0-9]+)/(.+)/trang-([0-9]+).html$ index.php?mod=tagcloud&task=list&id=$1&page=$3%{QUERY_STRING}
+
+	# User
+	RewriteRule ^user/$ index.php?mod=user%{QUERY_STRING}
+	RewriteRule ^user/(.+)/$ index.php?mod=user&task=$1%{QUERY_STRING}
+
+
+</ifModule>
